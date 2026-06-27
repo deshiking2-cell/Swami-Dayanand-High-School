@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher's Homework Portal</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            padding: 20px;
+        }
+        header {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        /* Form Styling */
+        .homework-form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        .homework-form h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            background: #27ae60;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+        button:hover {
+            background: #219150;
+        }
+        /* Homework List Styling */
+        .homework-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 15px;
+            border-left: 5px solid #3498db;
+        }
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            margin-right: 5px;
+        }
+        .badge-class { background: #3498db; }
+        .badge-subject { background: #9b59b6; }
+        .homework-title {
+            margin-top: 10px;
+            font-size: 18px;
+            color: #2c3e50;
+        }
+        .homework-desc {
+            margin-top: 8px;
+            color: #555;
+            line-height: 1.5;
+        }
+        .date {
+            font-size: 12px;
+            color: #999;
+            margin-top: 10px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>📚 My Digital School</h1>
+        <p>Students yahan se apna Rozana ka Homework dekh sakte hain</p>
+    </header>
+
+    <!-- Homework Add Karne Ka Form -->
+    <div class="homework-form">
+        <h3>➕ Naya Homework Jodein (For Teacher)</h3>
+        <form id="hwForm">
+            <div class="form-group">
+                <label>Class Chunein:</label>
+                <select id="hwClass" required>
+                    <option value="Class 5">Class 5</option>
+                    <option value="Class 6">Class 6</option>
+                    <option value="Class 7">Class 7</option>
+                    <option value="Class 8">Class 8</option>
+                    <option value="Class 9">Class 9</option>
+                    <option value="Class 10">Class 10</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Subject (Vishay):</label>
+                <input type="text" id="hwSubject" placeholder="e.g., Maths, Science, Hindi" required>
+            </div>
+            <div class="form-group">
+                <label>Homework Topic:</label>
+                <input type="text" id="hwTitle" placeholder="e.g., Chapter 2 Exercise" required>
+            </div>
+            <div class="form-group">
+                <label>Homework Ki Poori Jankari:</label>
+                <textarea id="hwDesc" rows="4" placeholder="Bachhon ko kya karna hai, yahan likhein..." required></textarea>
+            </div>
+            <button type="submit">Homework Publish Karein</button>
+        </form>
+    </div>
+
+    <!-- Homework Dikhane Ki Jagah -->
+    <h2>📋 Sabhi Homework Ki List</h2>
+    <hr style="margin: 10px 0 20px 0; border: 1px solid #ccc;">
+    
+    <div id="homeworkContainer">
+        <!-- Sample Homework -->
+        <div class="homework-card">
+            <span class="badge badge-class">Class 10</span>
+            <span class="badge badge-subject">Maths</span>
+            <div class="homework-title">Trigonometry Table Practice</div>
+            <div class="homework-desc">Sabhhi students ko exercise 8.1 ke question number 1 se 5 tak apni notebook me solve karna hai.</div>
+            <div class="date">📅 Aaj ka Homework</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // JavaScript jo form submit hone par homework ko list me jodega
+    document.getElementById('hwForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Values lena
+        const className = document.getElementById('hwClass').value;
+        const subject = document.getElementById('hwSubject').value;
+        const title = document.getElementById('hwTitle').value;
+        const desc = document.getElementById('hwDesc').value;
+
+        // Naya Card Create Karna
+        const card = document.createElement('div');
+        card.className = 'homework-card';
+
+        card.innerHTML = `
+            <span class="badge badge-class">${className}</span>
+            <span class="badge badge-subject">${subject}</span>
+            <div class="homework-title">${title}</div>
+            <div class="homework-desc">${desc}</div>
+            <div class="date">📅 Abhi Publish Kiya Gaya</div>
+        `;
+
+        // Container ke sabse upar naya homework jodhna
+        const container = document.getElementById('homeworkContainer');
+        container.insertBefore(card, container.firstChild);
+
+        // Form ko clear karna
+        document.getElementById('hwForm').reset();
+    });
+</script>
+
+</body>
+</html>
